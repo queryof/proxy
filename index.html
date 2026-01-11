@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Streaming Proxy</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; }
+        label { display: block; margin-top: 1rem; }
+        input[type=text] { width: 80%; padding: 0.5rem; }
+        button { margin: 1rem 0; padding: 0.5rem 1rem; }
+        .player { margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <h1>Video Streaming Proxy</h1>
+    <label>
+        Source URL (required):<br>
+        <input type="text" id="url" placeholder="https://remote/video.mp4">
+    </label>
+    <label>
+        Cookie:<br>
+        <input type="text" id="cookie" placeholder="Optional cookies string">
+    </label>
+    <label>
+        Referer:<br>
+        <input type="text" id="referer" placeholder="Optional referer URL">
+    </label>
+    <label>
+        User-Agent:<br>
+        <input type="text" id="ua" placeholder="Optional user-agent">
+    </label>
+    <button onclick="play()">Play</button>
+
+    <div class="player">
+        <video id="video" width="800" height="450" controls preload="none" style="background:#000"></video>
+    </div>
+
+    <script>
+    function play() {
+        const url = document.getElementById('url').value.trim();
+        if (!url) {
+            alert('Source URL is required.');
+            return;
+        }
+        const cookie = encodeURIComponent(document.getElementById('cookie').value.trim());
+        const referer = encodeURIComponent(document.getElementById('referer').value.trim());
+        const ua = encodeURIComponent(document.getElementById('ua').value.trim());
+        let params = `url=${encodeURIComponent(url)}`;
+        if (cookie) params += `&cookie=${cookie}`;
+        if (referer) params += `&referer=${referer}`;
+        if (ua) params += `&ua=${ua}`;
+        const video = document.getElementById('video');
+        video.src = `/stream?${params}`;
+        video.load();
+        video.play();
+    }
+    </script>
+</body>
+</html>
